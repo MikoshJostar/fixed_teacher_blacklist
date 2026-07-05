@@ -12,10 +12,10 @@
 
 1. Встанови Python 3.11+
 2. Встанови Django:
-
+3. pip install Pillow
 pip install -r requirements.txt
 
-3. Запусти міграції:
+4. Запусти міграції:
 
 python manage.py makemigrations
 

@@ -18,7 +18,7 @@ def add_student(request):
         return redirect('/admin/')
 
     if request.method == 'POST':
-        form = StudentForm(request.POST)
+        form = StudentForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
             return redirect('/')

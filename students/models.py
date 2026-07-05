@@ -7,6 +7,7 @@ class Student(models.Model):
     reason = models.TextField()
     debt = models.BooleanField(default=False)
     bad_grade = models.BooleanField(default=False)
+    photo = models.ImageField(upload_to="students/", blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

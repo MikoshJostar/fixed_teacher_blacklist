@@ -45,7 +45,7 @@
         <div class="col-lg-4">
             <div class="glass p-4">
                 <h3 class="mb-4">➕ Додати учня</h3>
-                <form method="post">
+                <form method="post" enctype="multipart/form-data">
                     {% csrf_token %}
                     <div class="mb-3">
                         {{ form.name.label_tag }}
@@ -70,7 +70,7 @@
                         <label class="form-check-label">Погана оцінка</label>
                     </div>
 
-                    <button type="submit" class="btn btn-danger w-100">Додати</button>
+                    {{ form.photo }}<button type="submit" class="btn btn-danger w-100">Додати</button>
                 </form>
             </div>
         </div>
@@ -87,7 +87,7 @@
                         {% for student in students %}
                             <div class="col-md-6">
                                 <div class="student-card glass p-3 h-100">
-                                    <h4>{{ student.name }}</h4>
+                                    {% if student.photo %}<img src="{{ student.photo.url }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%">{% endif %}<h4>{{ student.name }}</h4>
                                     <p class="mb-1">🎓 Клас/курс: {{ student.student_class }}</p>
                                     <p class="mb-2">📝 {{ student.reason }}</p>
 
