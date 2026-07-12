@@ -39,13 +39,14 @@
     <div class="text-center mb-5">
         <h1 class="display-4 fw-bold">📚 Чорний список викладача</h1>
         <p class="text-light opacity-75">Система контролю учнів</p>
+        <a href="{% url 'rating' %}" class="btn btn-warning fw-bold mt-2">🏆 Рейтинг учнів</a>
     </div>
 
     <div class="row g-4">
         <div class="col-lg-4">
             <div class="glass p-4">
                 <h3 class="mb-4">➕ Додати учня</h3>
-                <form method="post">
+                <form method="post" enctype="multipart/form-data">
                     {% csrf_token %}
                     <div class="mb-3">
                         {{ form.name.label_tag }}
@@ -60,16 +61,26 @@
                         {{ form.reason }}
                     </div>
 
-                    <div class="form-check mb-2">
+                    <div class="form-check mb-3">
                         {{ form.debt }}
-                        <label class="form-check-label">Борг</label>
+                        <label class="form-check-label">Борг (не обов'язково)</label>
                     </div>
 
-                    <div class="form-check mb-4">
-                        {{ form.bad_grade }}
-                        <label class="form-check-label">Погана оцінка</label>
+                    <div class="mb-3">
+                        {{ form.bad_grades.label_tag }}
+                        {{ form.bad_grades }}
+                        <small class="text-light opacity-50">{{ form.bad_grades.help_text }}</small>
                     </div>
 
+                    <div class="mb-4">
+                        {{ form.remarks.label_tag }}
+                        {{ form.remarks }}
+                        <small class="text-light opacity-50">{{ form.remarks.help_text }}</small>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.photo }}
+                    </div>
                     <button type="submit" class="btn btn-danger w-100">Додати</button>
                 </form>
             </div>
@@ -87,7 +98,7 @@
                         {% for student in students %}
                             <div class="col-md-6">
                                 <div class="student-card glass p-3 h-100">
-                                    <h4>{{ student.name }}</h4>
+                                    {% if student.photo %}<img src="{{ student.photo.url }}" style="width:100px;height:100px;object-fit:cover;border-radius:50%">{% endif %}<h4>{{ student.name }}</h4>
                                     <p class="mb-1">🎓 Клас/курс: {{ student.student_class }}</p>
                                     <p class="mb-2">📝 {{ student.reason }}</p>
 
@@ -96,10 +107,16 @@
                                             <span class="badge bg-warning text-dark badge-custom">Борг</span>
                                         {% endif %}
 
-                                        {% if student.bad_grade %}
-                                            <span class="badge bg-danger badge-custom">Погана оцінка</span>
-                                        {% endif %}
+                                        <span class="badge bg-info text-dark badge-custom">Рейтинг: {{ student.rating_score }}</span>
                                     </div>
+
+                                    {% if student.bad_grades %}
+                                        <p class="mb-1"><strong>Погані оцінки:</strong> {{ student.bad_grades }}</p>
+                                    {% endif %}
+
+                                    {% if student.remarks %}
+                                        <p class="mb-2"><strong>Зауваження:</strong> {{ student.remarks|linebreaksbr }}</p>
+                                    {% endif %}
 
                                     <small class="text-light opacity-75">
                                         {{ student.created_at|date:"d.m.Y H:i" }}
